@@ -1,5 +1,7 @@
 # Web App Initialization
 
+Status: done (2026-07-06)
+
 The current TypeScript project should be transformed into a real web application built with React and styled using SCSS/Sass, then deployed to AWS with the latest SST version as a static site.
 
 - Replace the current TypeScript-only setup with a React web application.

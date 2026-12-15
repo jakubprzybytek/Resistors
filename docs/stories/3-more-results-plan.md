@@ -1,5 +1,7 @@
 # Implementation Plan — Multiple Ranked Results ("Show 3 more")
 
+Status: done (2026-07-07). Story: [3-more-results.md](3-more-results.md).
+
 ## Summary
 Replace the single best/closest result with a full result set: every unique resistor combination (up to 5 resistors) whose deviation from the target is within ±5%. Results are displayed below the `Calculate` button, three at a time, with a `Show 3 more` button to reveal more, and a toggle to switch between two rankings (accuracy, resistor count) that reorders the already-computed set and resets pagination. Each calculation logs the result count and computation time to the developer console. When no results are found, an explanatory empty-state message is shown instead of the list.
 

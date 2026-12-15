@@ -1,3 +1,7 @@
+# More results
+
+Status: done (2026-07-07)
+
 Show more than one result for user to pick from
 
 * Each calculation should compute all unique results whose deviation is within +/-5% of the target value.

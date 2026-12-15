@@ -1,69 +1,28 @@
 # Resistor Network Calculator
 
-Find a combination of resistors (series/parallel) from a set of available values that
-gets as close as possible to a target resistance. Available as a CLI script and a
-React web app.
+Finds a combination of resistors, in series and parallel, from a set of available values that comes as close as possible to a target resistance. A React web app at https://resistors.albedoonline.com, plus a CLI script.
 
-## Prerequisites
+## How it works
 
-- [Node.js](https://nodejs.org/) 20+
-- npm (comes with Node.js)
+Everything runs in the browser: there is no API, no data and no login. The search (`src/network.ts`) builds networks of up to 5 resistors from the chosen series (E3, E6, E12, E24) or custom values, keeps those within ±5 % of the target, and ranks them (`src/resultRanking.ts`): the page opens on a balanced result, with simpler (fewer resistors) and more accurate alternatives on either side. The app's own "How it works" page explains the algorithm. Deployed as a static site (`sst.aws.StaticSite`, S3 and CloudFront).
 
-## Local setup
+## Layout
 
-Clone the repository and install dependencies:
+| Folder | What it holds |
+|---|---|
+| `src/` | The app: search and ranking (`network.ts`, `resultRanking.ts`, `resistorSeries.ts`), React components and pages, unit tests in `__tests__/` |
+| `tests/` | Playwright E2E tests |
+| `main.ts` | The CLI version (`npm start -- <ohms>`) |
+| `infra/`, `sst.config.ts` | The SST stack: the static site and its domains |
+| `design-mockups/` | Early visual mockups (HTML) |
+| `docs/` | Development and stories |
 
-```bash
-npm install
-```
+## Documentation
 
-## Running locally
+- [docs/development.md](docs/development.md): stages, running locally, tests, delivery, deviations
+- [docs/stories/](docs/stories/): the work items, each with its plan: [1 web app](docs/stories/1-web-app-init.md), [2 resistor series](docs/stories/2-resistor-series.md), [3 more results](docs/stories/3-more-results.md), [4 better ranking](docs/stories/4-better-ranking.md)
+- [infra/github/README.md](infra/github/README.md): the deploy role and its policies
 
-Start the Vite dev server:
+## Status
 
-```bash
-npm run dev
-```
-
-Then open the printed local URL (typically `http://localhost:5173`) in your browser.
-
-To run the CLI version instead:
-
-```bash
-npm start -- 660
-```
-
-(the argument is the target resistance in ohms; defaults to `660` if omitted).
-
-To build and preview the production bundle:
-
-```bash
-npm run build
-npm run preview
-```
-
-## Running tests
-
-Unit tests (Vitest):
-
-```bash
-npm test          # run once
-npm run test:watch # watch mode
-```
-
-End-to-end tests (Playwright). This builds/serves the app automatically via the
-configured `webServer`:
-
-```bash
-npx playwright install --with-deps   # first time only, installs browsers
-npm run test:e2e
-```
-
-## Deploying to AWS
-
-The app is a static site deployed with [SST](https://sst.dev) (`sst.config.ts`) to the stages `dev`, `int` and
-`prod` (https://resistors.albedoonline.com). Every push to `main` goes through
-[Continuous Delivery](.github/workflows/continuous-delivery.yaml): typecheck and unit tests, deploy `int`, E2E
-tests against it, tag the next release `vM.N`, deploy `prod` from the tag.
-
-Stages, commands, delivery and rollback: [docs/development.md](docs/development.md).
+Live at https://resistors.albedoonline.com; every push to `main` goes through `int` to `prod`. No open items.

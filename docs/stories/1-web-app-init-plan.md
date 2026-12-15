@@ -1,5 +1,7 @@
 # Implementation Plan — Web App Initialization
 
+Status: done (2026-07-06). Story: [1-web-app-init.md](1-web-app-init.md).
+
 ## Target architecture
 - **Frontend**: Vite + React + TypeScript (Vite is the natural fit for a StaticSite build and keeps builds fast).
 - **Styling**: Sass (`.scss` modules per component).

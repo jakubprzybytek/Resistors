@@ -1,10 +1,10 @@
 # Better Ranking
 
+Status: done (2026-07-09)
+
 The current ranking is not useful. Sorting by accuracy produces a list with a random-looking spread of resistor counts, and sorting by resistor count produces a random-looking spread of accuracies. Neither ordering helps the user make the real decision they care about: *how much accuracy am I willing to give up to use fewer resistors?*
 
 This story replaces the flat, single-axis sorted list (`accuracy` / `resistorCount` toggle) with a two-axis navigation model. The user starts at a **balanced** result and can move in two directions: **simpler** (fewer resistors, worse accuracy) or **more accurate** (more resistors, better accuracy). Within any given resistor count they can browse alternative configurations sideways.
-
-> Status: proposal for discussion. Nothing here is implemented yet. See "Open questions", "Gaps & risks", and "Challenges to the rules" before starting a plan.
 
 ## Problem with the current behaviour
 

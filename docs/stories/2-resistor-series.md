@@ -1,3 +1,7 @@
+# Resistor series
+
+Status: done (2026-07-06)
+
 In addition to providing available resistor values, there should be an option to pick standard series like E3, E6, E12, E24.
 
 * around available resistor values, there should be tabs: E3, E6, E12, E24, Custom

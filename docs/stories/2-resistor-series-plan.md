@@ -1,5 +1,7 @@
 # Implementation Plan — Resistor Series (E3/E6/E12/E24 + Custom)
 
+Status: done (2026-07-06). Story: [2-resistor-series.md](2-resistor-series.md).
+
 ## Summary
 Add tabbed selection of resistor value sources above the existing "available values" textarea: `E3`, `E6`, `E12`, `E24`, `Custom`. Predefined tabs show hardcoded, read-only, decade-generated values (1Ω–100MΩ) formatted with `k`/`M` suffix tokens, grouped one decade per line. The `Custom` tab keeps today's free-text behavior (comma/newline separated, now with `k`/`M` suffix parsing) and retains its text in memory across tab switches (cleared on page refresh). `Calculate` always operates on the values of the currently active tab. Any invalid token blocks calculation with an explanatory error.
 

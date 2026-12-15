@@ -1,5 +1,7 @@
 # Implementation Plan — Better Ranking (balanced anchor + two-way spine)
 
+Status: done (2026-07-09). Story: [4-better-ranking.md](4-better-ranking.md).
+
 ## Summary
 Replace the flat, paginated result list and the `accuracy` / `resistorCount` toggle with a **spine-based navigation model**. On `Calculate` we compute the same ±5% / 5-resistor result set as today, deduplicate it by a canonical network form, group results into **complexity tiers** (one per resistor count), and reduce those tiers to the **Pareto frontier** (the "spine"). The user starts at a **balanced anchor** (the knee of the spine) and moves **more accurate** (up, more resistors) or **simpler** (down, fewer resistors), revealing adjacent tier cards. Each tier card is a **carousel** over that tier's alternative configurations, ordered by ascending `absError` and bounded so it never becomes worse than the next simpler tier's best.
 
